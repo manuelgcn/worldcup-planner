@@ -84,6 +84,11 @@ internal sealed class FakeTeamRepository : ITeamRepository
         return teams.ToList();
     }
 
+    public int Count()
+    {
+        return teams.Count;
+    }
+
     public int CountByConfederation(Confederation confederation)
     {
         return teams.Count(t => t.Confederation == confederation);
@@ -128,6 +133,11 @@ internal sealed class FakeGroupRepository : IGroupRepository
     public IReadOnlyCollection<Group> GetAll()
     {
         return groups.ToList();
+    }
+
+    public bool Any()
+    {
+        return groups.Count > 0;
     }
 
     public void Clear()

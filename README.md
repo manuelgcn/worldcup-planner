@@ -14,8 +14,8 @@ University project for *Diseño de Aplicaciones 1*, Universidad ORT Uruguay (202
 
 ## Highlights
 
-- **1,258 automated tests and about 97% line coverage** (migrations, Razor components and
-  `Program.cs` excluded), as of November 2026: 408 on the domain, 606 on the services, 164 on
+- **1,244 automated tests and about 97% line coverage** (migrations, Razor components and
+  `Program.cs` excluded), as of November 2026: 396 on the domain, 604 on the services, 164 on
   data access and 80 on the UI's helper classes. They run in CI and need no database.
 - **Written with TDD.** The history has one commit per RED, GREEN and REFACTOR step.
 - **Layered architecture.** The UI only presents, the services hold the use cases, and the

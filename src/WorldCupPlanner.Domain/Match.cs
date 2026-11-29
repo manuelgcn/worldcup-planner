@@ -15,7 +15,6 @@ public abstract class Match
     private const string RequiredAwaySourceMatchMessage = "El partido de origen visitante es obligatorio.";
     private const string SameSourceMatchesMessage = "Los partidos de origen local y visitante deben ser distintos.";
     private const string GoalsCannotBeNegativeMessage = "Los goles no pueden ser negativos.";
-    private const string CannotRemoveGoalWhenZeroMessage = "No se puede quitar un gol cuando el marcador esta en cero.";
     private const string IncidentTeamNotInMatchMessage = "El equipo de la incidencia debe ser uno de los dos que disputan el partido.";
     private const string IncidentNotInMatchMessage = "La incidencia no pertenece a este partido.";
 
@@ -171,34 +170,6 @@ public abstract class Match
         EnsureNonNegativeGoal(goals);
         AwayGoals = goals;
         HasResult = true;
-        OnScoreChanged();
-    }
-
-    public void AddHomeGoal()
-    {
-        HomeGoals++;
-        HasResult = true;
-        OnScoreChanged();
-    }
-
-    public void AddAwayGoal()
-    {
-        AwayGoals++;
-        HasResult = true;
-        OnScoreChanged();
-    }
-
-    public void RemoveHomeGoal()
-    {
-        EnsureCanRemoveGoal(HomeGoals);
-        HomeGoals--;
-        OnScoreChanged();
-    }
-
-    public void RemoveAwayGoal()
-    {
-        EnsureCanRemoveGoal(AwayGoals);
-        AwayGoals--;
         OnScoreChanged();
     }
 
@@ -363,14 +334,6 @@ public abstract class Match
         if (goals < 0)
         {
             throw new MatchException(GoalsCannotBeNegativeMessage);
-        }
-    }
-
-    private static void EnsureCanRemoveGoal(int goals)
-    {
-        if (goals == 0)
-        {
-            throw new MatchException(CannotRemoveGoalWhenZeroMessage);
         }
     }
 

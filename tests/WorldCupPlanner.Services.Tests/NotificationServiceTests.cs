@@ -179,14 +179,14 @@ public class NotificationServiceTests
     }
 
     [TestMethod]
-    public void NotifyMatchSimulatedNotifiesJournalists()
+    public void NotifyMatchesSimulatedNotifiesJournalists()
     {
         userRepository.Add(BuildJournalist(JournalistId, "ana@mail.com"));
 
         Match match = BuildGroupMatch();
         match.SetGoals(3, 0);
 
-        service.NotifyMatchSimulated(match);
+        service.NotifyMatchesSimulated(new[] { match });
 
         IReadOnlyCollection<Notification> stored = notificationRepository.GetAll();
         Assert.AreEqual(1, stored.Count);
@@ -194,13 +194,13 @@ public class NotificationServiceTests
     }
 
     [TestMethod]
-    public void NotifyMatchSimulatedMessageNamesTheTeamsWithoutTheInternalMatchId()
+    public void NotifyMatchesSimulatedMessageNamesTheTeamsWithoutTheInternalMatchId()
     {
         userRepository.Add(BuildJournalist(JournalistId, "ana@mail.com"));
         Match match = BuildGroupMatch();
         match.SetGoals(3, 0);
 
-        service.NotifyMatchSimulated(match);
+        service.NotifyMatchesSimulated(new[] { match });
 
         Assert.AreEqual("Resultado simulado: Uruguay 3-0 Francia.", notificationRepository.GetAll().First().Message);
     }

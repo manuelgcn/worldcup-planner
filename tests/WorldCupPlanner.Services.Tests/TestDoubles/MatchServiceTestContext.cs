@@ -184,6 +184,11 @@ public sealed class MatchServiceTestContext
             return teams.Values.ToList();
         }
 
+        public int Count()
+        {
+            return teams.Count;
+        }
+
         public int CountByConfederation(Confederation confederation)
         {
             return teams.Values.Count(team => team.Confederation == confederation);
@@ -226,6 +231,11 @@ public sealed class MatchServiceTestContext
         {
             return stadiums.Values.ToList();
         }
+
+        public int Count()
+        {
+            return stadiums.Count;
+        }
     }
 
     private sealed class SimpleGroupRepository(Dictionary<string, Group> groups) : IGroupRepository
@@ -258,6 +268,11 @@ public sealed class MatchServiceTestContext
         public IReadOnlyCollection<Group> GetAll()
         {
             return groups.Values.ToList();
+        }
+
+        public bool Any()
+        {
+            return groups.Count > 0;
         }
 
         public void Clear()

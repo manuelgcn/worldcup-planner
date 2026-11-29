@@ -24,11 +24,6 @@ public sealed class MockNotificationService : INotificationService
         ResultLoadedCalls.Add(new ResultLoadedCall(match, previousHomeGoals, previousAwayGoals));
     }
 
-    public void NotifyMatchSimulated(Match match)
-    {
-        MatchSimulatedCalls.Add(match);
-    }
-
     public void NotifyMatchesSimulated(IReadOnlyCollection<Match> matches)
     {
         SimulatedBatches.Add(matches);

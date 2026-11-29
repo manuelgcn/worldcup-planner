@@ -241,22 +241,6 @@ public class GroupStandingsServiceTests
     }
 
     [TestMethod]
-    public void PendingGroupStageMatchCount_WhenAllPlayed_ReturnsZero()
-    {
-        SeedFullGroupStage(allMatchesPlayed: true);
-
-        Assert.AreEqual(0, _service.PendingGroupStageMatchCount());
-    }
-
-    [TestMethod]
-    public void PendingGroupStageMatchCount_CountsMatchesWithoutRegisteredResult()
-    {
-        SeedFullGroupStage(allMatchesPlayed: false);
-
-        Assert.AreEqual(1, _service.PendingGroupStageMatchCount());
-    }
-
-    [TestMethod]
     public void GetStandings_ExactTie_UsesTheSharedDomainTieBreakerLikeTheQualifier()
     {
         // H8: con empate exacto (sin partidos), la tabla debe desempatar con el MISMO algoritmo

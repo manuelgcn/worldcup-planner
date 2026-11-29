@@ -175,7 +175,6 @@ public sealed class GroupStandingsCharacterizationTests
         AddManualMatch(matchId: 1, home: _teamAlpha, away: _teamBravo, homeGoals: 0, awayGoals: 0);
 
         Assert.IsTrue(_service.IsGroupStageComplete());
-        Assert.AreEqual(0, _service.PendingGroupStageMatchCount());
     }
 
     private void AddManualMatch(int matchId, Team home, Team away, int homeGoals, int awayGoals)
