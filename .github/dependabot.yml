@@ -14,6 +14,14 @@ updates:
       - dependency-name: "CsvHelper"
         update-types:
           - version-update:semver-major
+      # EF Core y Microsoft.Extensions van atados al TargetFramework (net8.0) y sus paquetes tienen que
+      # subir todos juntos: Dependabot propone la major de a un paquete, y esa mezcla no restaura (NU1605).
+      - dependency-name: "Microsoft.EntityFrameworkCore*"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types:
+          - version-update:semver-major
     groups:
       minor-and-patch:
         patterns:
