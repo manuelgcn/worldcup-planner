@@ -48,13 +48,6 @@ public class NotificationService : INotificationService
         NotifyJournalists(BuildMatchMessage(ResultLoadedMessageTemplate, match));
     }
 
-    public void NotifyMatchSimulated(Match match)
-    {
-        ArgumentNullException.ThrowIfNull(match);
-
-        NotifyMatchesSimulated(new[] { match });
-    }
-
     public void NotifyMatchesSimulated(IReadOnlyCollection<Match> matches)
     {
         ArgumentNullException.ThrowIfNull(matches);

@@ -61,11 +61,6 @@ public sealed class GroupStandingsService : IGroupStandingsService
         return groupMatches.All(IsMatchPlayed);
     }
 
-    public int PendingGroupStageMatchCount()
-    {
-        return GetAllGroupMatches().Count(match => !IsMatchPlayed(match));
-    }
-
     private int ResolveTieBreakerSeed()
     {
         TournamentSettings? settings = _settingsRepository.GetAll().FirstOrDefault();

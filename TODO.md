@@ -37,7 +37,7 @@ Each item says where it is and what the fix looks like. Remove an item in the sa
 
 ## Cleanup
 
-- Dead code: `INotificationService.NotifyMatchSimulated`, `IGroupStandingsService.PendingGroupStageMatchCount`, `Match.AddHomeGoal`/`AddAwayGoal`/`RemoveHomeGoal`/`RemoveAwayGoal` and `IAuditLogRepository.GetAll` have no caller in `src`; neither have `MatchService.CreateMatch` and `DeleteMatch`, which also log without an actor. Fix: delete them with their tests and test doubles.
+- Dead code: `IAuditLogRepository.GetAll`, `MatchService.CreateMatch` and `MatchService.DeleteMatch` have no caller in `src`, and the last two log without an actor. The tests use all three to prepare and read their data, so deleting them means giving those tests another way in first.
 - Duplicated: the Spanish phase labels (`Matches.razor` `PhaseLabel`, `TeamProfile.razor`, `FixtureCalendarWriter`), the figure tally styles (`Home.razor.css`, `Stats.razor.css`, `TeamProfile.razor.css`) and the password rules (`PasswordField.razor` repeats `User.ValidatePassword`). Fix: one mapping in Services, one class in `app.css`, and rules exposed by the Domain.
 - Shortcut kept from the merge: `AuditLogService.CreateInstance` takes `IUserRepository` as optional (a service built without it records no user id). Fix: make it required and update the 34 test calls that pass only the repository.
 - Missing tests: the healthy branch of `DatabaseHealthCheck` (the UI test project references no SQLite or InMemory provider), the Razor components (`ScoreCell`, `GroupStandingsTable`, `PasswordField`, `FeedbackAlerts`; bUnit would be a new package) and the scripts under `wwwroot`.

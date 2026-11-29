@@ -346,48 +346,6 @@ public class MatchEliminationTests
     }
 
     [TestMethod]
-    public void MatchElimination_AddHomeGoal_Increments()
-    {
-        Match sourceHome = CreateSourceMatch(100);
-        Match sourceAway = CreateSourceMatch(200);
-        MatchElimination matchElimination = CreateValidMatchElimination(sourceHome, sourceAway);
-        matchElimination.AddHomeGoal();
-        Assert.AreEqual(1, matchElimination.HomeGoals);
-    }
-
-    [TestMethod]
-    public void MatchElimination_AddAwayGoal_Increments()
-    {
-        Match sourceHome = CreateSourceMatch(100);
-        Match sourceAway = CreateSourceMatch(200);
-        MatchElimination matchElimination = CreateValidMatchElimination(sourceHome, sourceAway);
-        matchElimination.AddAwayGoal();
-        Assert.AreEqual(1, matchElimination.AwayGoals);
-    }
-
-    [TestMethod]
-    public void MatchElimination_RemoveHomeGoal_Decrements()
-    {
-        Match sourceHome = CreateSourceMatch(100);
-        Match sourceAway = CreateSourceMatch(200);
-        MatchElimination matchElimination = CreateValidMatchElimination(sourceHome, sourceAway);
-        matchElimination.AddHomeGoal();
-        matchElimination.RemoveHomeGoal();
-        Assert.AreEqual(0, matchElimination.HomeGoals);
-    }
-
-    [TestMethod]
-    public void MatchElimination_RemoveAwayGoal_Decrements()
-    {
-        Match sourceHome = CreateSourceMatch(100);
-        Match sourceAway = CreateSourceMatch(200);
-        MatchElimination matchElimination = CreateValidMatchElimination(sourceHome, sourceAway);
-        matchElimination.AddAwayGoal();
-        matchElimination.RemoveAwayGoal();
-        Assert.AreEqual(0, matchElimination.AwayGoals);
-    }
-
-    [TestMethod]
     public void MatchElimination_HasHomeTeamWon_ReturnsTrue()
     {
         Match sourceHome = CreateSourceMatch(100);
