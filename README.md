@@ -215,8 +215,8 @@ commit per RED, GREEN and REFACTOR step. Conventions for code and for AI coding 
 
 ## Authors
 
-- Manuel García Conde Neira ([@manuelgcn](https://github.com/manuelgcn), [LinkedIn](https://www.linkedin.com/in/manuelgcn), manu10.garciaconde@gmail.com)
-- Joaquín Costa ([@CostaJoacoORT](https://github.com/CostaJoacoORT))
+- Manuel García Conde Neira ([@manuelgcn](https://github.com/manuelgcn), [LinkedIn](https://www.linkedin.com/in/manuelgcn))
+- Joaquín Costa ([@JC330734](https://github.com/JC330734))
 - Tomás Dotta ([@Toto829](https://github.com/Toto829))
 
 ## License
