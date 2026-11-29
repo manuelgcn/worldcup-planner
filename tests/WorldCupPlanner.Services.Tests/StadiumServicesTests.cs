@@ -337,6 +337,7 @@ public class StadiumServicesTests
         public Stadium? GetByName(string name) => stadium.Name == name ? stadium : null;
         public bool ExistsByName(string name) => stadium.Name == name;
         public IReadOnlyCollection<Stadium> GetAll() => new[] { stadium };
+        public int Count() => 1;
     }
 
     [TestMethod]

@@ -488,6 +488,16 @@ public class FixtureOrchestratorTests
 
         public IReadOnlyCollection<Match> GetAll() => _matches.AsReadOnly();
 
+        public bool Any() => _matches.Count > 0;
+
+        public int? MaxMatchId() => _matches.Max(match => (int?)match.MatchId);
+
+        public IReadOnlySet<int> GetSourceMatchIds() => _matches
+            .OfType<MatchElimination>()
+            .SelectMany(next => new[] { next.MatchHome?.MatchId, next.MatchAway?.MatchId })
+            .OfType<int>()
+            .ToHashSet();
+
         public void Add(Match match) => _matches.Add(match);
 
         public void Update(Match match)

@@ -48,6 +48,11 @@ public sealed class MockGroupRepository : IGroupRepository
         return _groups.Values.ToList();
     }
 
+    public bool Any()
+    {
+        return _groups.Count > 0;
+    }
+
     public void Clear()
     {
         _groups.Clear();
